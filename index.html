@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bug Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mini Bug Tracker</h1>
+        <p>Track and manage your software bugs</p>
+    </header>
+
+    <main>
+        <section class="bug-form">
+            <h2>Report a Bug</h2>
+
+            <form id="bugForm">
+                <input type="text" id="bugTitle"
+                    placeholder="Enter bug title" required>
+
+                <textarea id="bugDescription"
+                    placeholder="Describe the bug" required></textarea>
+
+                <select id="bugPriority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <button type="submit">Add Bug</button>
+            </form>
+        </section>
+
+        <section class="bug-list">
+            <h2>Reported Bugs</h2>
+            <div id="bugContainer"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
