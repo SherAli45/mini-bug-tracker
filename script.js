@@ -2,7 +2,11 @@
 const bugForm = document.getElementById("bugForm");
 const bugContainer = document.getElementById("bugContainer");
 
-let bugs = [];
+let bugs = JSON.parse(localStorage.getItem("bugs")) || [];
+
+function saveBugs() {
+    localStorage.setItem("bugs", JSON.stringify(bugs));
+}
 
 bugForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -25,7 +29,7 @@ bugForm.addEventListener("submit", function(event) {
     };
 
     bugs.push(bug);
-
+    saveBugs();
     displayBugs();
     bugForm.reset();
 });
@@ -63,10 +67,10 @@ function updateStatus(id, newStatus) {
         if (bug.id === id) {
             bug.status = newStatus;
         }
-
         return bug;
     });
 
+    saveBugs();
     displayBugs();
 }
 
@@ -75,5 +79,8 @@ function deleteBug(id) {
         return bug.id !== id;
     });
 
+    saveBugs();
     displayBugs();
 }
+
+displayBugs();
