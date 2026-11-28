@@ -7,9 +7,14 @@ let bugs = [];
 bugForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const title = document.getElementById("bugTitle").value;
-    const description = document.getElementById("bugDescription").value;
+    const title = document.getElementById("bugTitle").value.trim();
+    const description = document.getElementById("bugDescription").value.trim();
     const priority = document.getElementById("bugPriority").value;
+
+    if (!title || !description) {
+        alert("Please enter bug title and description.");
+        return;
+    }
 
     const bug = {
         id: Date.now(),
@@ -36,12 +41,33 @@ function displayBugs() {
             <h3>${bug.title}</h3>
             <p>${bug.description}</p>
             <p>Priority: ${bug.priority}</p>
-            <p>Status: ${bug.status}</p>
+
+            <label for="status-${bug.id}">Bug Status:</label>
+
+            <select id="status-${bug.id}"
+                onchange="updateStatus(${bug.id}, this.value)">
+                <option value="Open" ${bug.status === "Open" ? "selected" : ""}>Open</option>
+                <option value="In Progress" ${bug.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                <option value="Resolved" ${bug.status === "Resolved" ? "selected" : ""}>Resolved</option>
+            </select>
+
             <button onclick="deleteBug(${bug.id})">Delete</button>
         `;
 
         bugContainer.appendChild(bugCard);
     });
+}
+
+function updateStatus(id, newStatus) {
+    bugs = bugs.map(function(bug) {
+        if (bug.id === id) {
+            bug.status = newStatus;
+        }
+
+        return bug;
+    });
+
+    displayBugs();
 }
 
 function deleteBug(id) {
