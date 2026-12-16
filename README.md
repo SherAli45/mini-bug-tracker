@@ -1,4 +1,4 @@
-### Example 2: Search Feature Not Working
+### Example 2: Search Feature not proper working.
 
 **Bug Title:** Search feature does not display results.
 
@@ -13,4 +13,6 @@
 
 **Expected Result:** The application should display matching bug reports.
 
-**Actual Result:** No search results are displayed, even when matching bugs exist...
+**Actual Result:** No search results are displayed, even when matching bugs exist
+ So  these are  the  Bugs Reports
+ 
