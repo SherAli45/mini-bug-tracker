@@ -1,25 +1,29 @@
-# mini-bug-tracker
-## How to Report a Bug
 
-When reporting a bug, provide clear information so the issue can be understood and reproduced.
+### Bug Severity
 
-### Bug Report Details
+Severity describes how serious a bug is and how much it affects the application.
 
-- **Bug Title:** Write a short and clear title describing the issue.
-- **Steps to Reproduce:** Explain the steps required to reproduce the bug.
-- **Expected Result:** Describe what should happen.
-- **Actual Result:** Describe what actually happens.
-- **Bug Status:** Mention whether the bug is Open, In Progress, or Resolved.
+- **Low:** A minor issue that does not affect important functionality.
+  Example: A button has an incorrect color.
 
-### Example Bug Report
+- **Medium:** A bug that affects an important feature, but a workaround is available.
+  Example: The search feature sometimes fails to display results.
 
-**Bug Title:** Bug description is not saved.
+- **High:** A critical bug that prevents users from using an essential feature.
+  Example: Users cannot log in to the application.
+
+### Updated Example Bug Report
+
+**Bug Title:** Users cannot log in to the application.
+
+**Severity:** High
 
 **Steps to Reproduce:**
 1. Open the Mini Bug Tracker.
-2. Enter a bug description.
-3. Click the Save button.
+2. Enter valid login credentials.
+3. Click the Login button.
 
-**Expected Result:** The bug should be saved successfully.
+**Expected Result:** The user should log in successfully.
 
-**Actual Result:** The bug description is not saved.
+**Actual Result:** The application does not allow the user to log in.
+
