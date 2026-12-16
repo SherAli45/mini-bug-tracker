@@ -13,4 +13,4 @@
 
 **Expected Result:** The application should display matching bug reports.
 
-**Actual Result:** No search results are displayed, even when matching bugs exist.
+**Actual Result:** No search results are displayed, even when matching bugs exist...
